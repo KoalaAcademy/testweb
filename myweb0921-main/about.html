@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>關於我 - 謝佩</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .about-hero {
+            background: url("https://png.pngtree.com/thumb_back/fh260/background/20210202/pngtree-white-plaid-fabric-image_553287.jpg");
+            color: rgb(0, 0, 0);
+            padding: 120px 0 80px;
+        }
+
+        .profile-image {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .skill-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 8px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(135deg, #1a6aac 0%, #8deef1 100%);
+            border-radius: 10px;
+            transition: width 2s ease-in-out;
+            width: 0;
+        }
+
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        .skill-level {
+            font-size: 0.9rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .experience-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .experience-date {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .experience-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+
+        .experience-company {
+            color: var(--secondary-color);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+        }
+
+        .download-cv {
+            background: var(--bg-gradient);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+        }
+
+        .download-cv:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,123,255,0.4);
+            color: white;
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-3px);
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-code me-2"></i>Portfolio
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">首頁</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html">作品集</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">關於我</a>
+                    </li>
+                </ul>
+
+                <div class="navbar-nav">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-globe me-1"></i>繁體中文
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('zh-TW')">繁體中文</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="changeLanguage('en')">English</a></li>
+                        </ul>
+                    </div>
+                    <a class="nav-link" href="login.html">
+                        <i class="fas fa-user-cog me-1"></i>管理員
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-4 text-center">
+                    <img id="profileImage" src="" alt="謝佩" class="profile-image mb-4">
+                    <h1 class="h2 mb-2" id="profileName">謝佩</h1>
+                    <h3 class="h5 mb-4" id="profileTitle">UI/UX 設計師</h3>
+                    <div class="contact-meta">
+                        <p><i class="fas fa-map-marker-alt me-2"></i><span id="profileLocation">台北市, 台灣</span></p>
+                        <p><i class="fas fa-briefcase me-2"></i><span id="profileExperience">5+ 年工作經驗</span></p>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <h2 class="display-5 fw-bold mb-4">關於我</h2>
+                    <p class="lead mb-4" id="profileBio">
+                        熱愛設計，專注於使用者體驗設計和視覺介面設計。擁有豐富的網頁設計經驗，深諳設計的每一個細節，讓技術更佳服務人心。
+                    </p>
+                    <p class="mb-4" id="profileDetailedBio">
+                        我發揮無限的想像力，努力學習業界最新的開發框架和工具。在過去的工作經驗中，我累積了豐富人於專業系統開發，從前端用戶介面到後端複雜的系統架構，都能整合具有的滿通能力。
+                    </p>
+                    <p class="mb-4">
+                        除了技術開發，我也重視團隊合作精神與分享。我致力於公司內部進行技術分享，幫助團隊成長並提升技能，我相信優秀的軟實工程師不僅是突出的技術專長，更要具有良好的演通能力。
+                    </p>
+                            </div>
+
+                    <style>
+.social-btn {
+    width: 10px;      /* 按鈕寬度 */
+    height: 10px;     /* 按鈕高度 */
+    border-radius: 50%; /* 變成圓形 */
+    font-size: 5px;  /* icon 大小 */
+}
+</style>
+
+<div class="d-flex justify-content-end gap-2">
+    <!-- Email -->
+    <a href="mailto:yukali58822@gmail.com" class="social-btn bg-primary text-white d-flex align-items-center justify-content-center" title="Email">
+        <i class="fas fa-envelope"></i>
+    </a>
+
+    <!-- GitHub -->
+    <a href="https://www.github.com/" target="_blank" class="social-btn bg-dark text-white d-flex align-items-center justify-content-center" title="GitHub">
+        <i class="fab fa-github"></i>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/" target="_blank" class="social-btn bg-info text-white d-flex align-items-center justify-content-center" title="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+    </a>
+</div>
+
+                    
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills-section py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="section-title">技能專長</h2>
+                    <p class="section-subtitle">持續學習新技術，精通多種開發技能和工具</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 class="mb-4">設計技能</h4>
+                    <div id="designSkills">
+                        <!-- Design skills will be loaded here -->
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h4 class="mb-4">技術技能</h4>
+                    <div id="technicalSkills">
+                        <!-- Technical skills will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience-section py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center mb-5">
+                    <h2 class="section-title">工作經歷</h2>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="experience-card">
+                        <div class="experience-date">2022 - 現在</div>
+                        <h3 class="experience-title">資深 UI/UX 設計師</h3>
+                        <div class="experience-company">科技創新公司</div>
+                        <p>負責公司主要產品的用戶介面設計和用戶體驗優化。參與從概念到上線的完整產品開發流程，與跨功能團隊密切協作，提升產品可用性和用戶滿意度。</p>
+                        <ul>
+                            <li>設計並實現了 3 個主要產品的完整 UI/UX 系統</li>
+                            <li>提升用戶轉換率達 35%，用戶滿意度提升 40%</li>
+                            <li>建立並維護設計系統，提高團隊協作效率</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-date">2020 - 2022</div>
+                        <h3 class="experience-title">UI/UX 設計師</h3>
+                        <div class="experience-company">數位行銷公司</div>
+                        <p>專注於網頁和行動應用程式的介面設計，為多個客戶提供設計解決方案。累積了豐富的跨平台設計經驗和用戶研究技能。</p>
+                        <ul>
+                            <li>完成超過 20 個網站和 APP 的 UI 設計</li>
+                            <li>進行用戶研究和可用性測試</li>
+                            <li>與開發團隊緊密合作，確保設計的技術可行性</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-card">
+                        <div class="experience-date">2019 - 2020</div>
+                        <h3 class="experience-title">初級設計師</h3>
+                        <div class="experience-company">設計工作室</div>
+                        <p>開始職業生涯的起點，學習基礎設計技能和行業規範。參與各種類型的設計項目，累積實務經驗。</p>
+                        <ul>
+                            <li>協助完成各種視覺設計項目</li>
+                            <li>學習並掌握多種設計工具和軟體</li>
+                            <li>培養設計思維和問題解決能力</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+<style>
+    .social-btn {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        font-size: 1.5rem;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .social-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+</style>
+
+
+    <!-- Contact Form -->
+    <section class="contact-section py-5 bg-dark text-white" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="text-center mb-5">
+                        <h2>聯絡我</h2>
+                        <p class="lead">歡迎與我聯繫！</p>
+                    </div>
+
+                    <form id="contactForm" class="contact-form">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">姓名 *</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">主旨</label>
+                            <input type="text" class="form-control" id="subject">
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">訊息 *</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                <i class="fas fa-paper-plane me-2"></i>發送訊息
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="footer-links">
+                        <h6>聯絡方式</h6>
+                        <p class="mb-1">
+                            <i class="fas fa-envelope me-2"></i>
+                            <a href="mailto:developer@example.com">developer@example.com</a>
+                        </p>
+
+                        <p class="mb-0">
+                            <i class="fas fa-map-marker-alt me-2"></i>台北市, 台灣
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-links">
+                        <h6>社群媒體</h6>
+                        <a href="https://github.com/" class="text-decoration-none me-3">GitHub</a><br>
+                        <a href="https://www.linkedin.com/" class="text-decoration-none me-3">LinkedIn</a><br>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-links">
+                        <h6>服務項目</h6>
+                        <div>網頁開發</div>
+                        <div>行動應用</div>
+                        <div>系統整合</div>
+                        <div>技術諮詢</div>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2025 謝佩 Portfolio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+        // 載入個人資料
+        function loadProfile() {
+            const profile = window.storage.getProfile();
+
+            if (profile) {
+                $('#profileImage').attr('src', profile.avatar);
+                $('#profileName').text(profile.name);
+                $('#profileTitle').text(profile.title);
+                $('#profileLocation').text(profile.location);
+                $('#profileExperience').text(profile.experience);
+                $('#profileBio').text(profile.bio);
+
+                // 更新聯絡資訊
+                $('#contactEmail').text(profile.email).attr('href', `mailto:${profile.email}`);
+                $('#contactPhone').text(profile.phone).attr('href', `tel:${profile.phone}`);
+                $('#contactGithub').attr('href', profile.github);
+                $('#contactLinkedin').attr('href', profile.linkedin);
+
+                // 更新社群連結
+                $('#socialGithub').attr('href', profile.github);
+                $('#socialLinkedin').attr('href', profile.linkedin);
+                $('#socialWebsite').attr('href', profile.website);
+            }
+        }
+
+        // 載入技能
+        function loadSkills() {
+            const profile = window.storage.getProfile();
+
+            if (profile && profile.skills) {
+                const designSkills = profile.skills.filter(skill => skill.category === '設計');
+                const technicalSkills = profile.skills.filter(skill => skill.category === '技術' || skill.category === '工具');
+
+                renderSkills('#designSkills', designSkills);
+                renderSkills('#technicalSkills', technicalSkills);
+
+                // 觸發動畫
+                setTimeout(() => {
+                    $('.skill-progress').each(function() {
+                        const level = $(this).data('level');
+                        $(this).css('width', level + '%');
+                    });
+                }, 1000);
+            }
+        }
+
+        // 渲染技能
+        function renderSkills(container, skills) {
+            const $container = $(container);
+            $container.empty();
+
+            skills.forEach(skill => {
+                const skillItem = $(`
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">${skill.name}</span>
+                            <span class="skill-level">${skill.level}%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-level="${skill.level}"></div>
+                        </div>
+                    </div>
+                `);
+                $container.append(skillItem);
+            });
+        }
+
+        // 下載履歷
+        $('#downloadCV').on('click', function(e) {
+            e.preventDefault();
+
+            // 這裡可以實現實際的履歷下載功能
+            // 目前顯示提示訊息
+            showToast('履歷下載功能開發中...', 'info');
+        });
+
+        // Toast 通知
+        function showToast(message, type = 'info') {
+            if (!$('.toast-container').length) {
+                $('body').append('<div class="toast-container"></div>');
+            }
+
+            const toastId = 'toast' + Date.now();
+            const iconClass = {
+                'success': 'fas fa-check-circle text-success',
+                'error': 'fas fa-exclamation-circle text-danger',
+                'warning': 'fas fa-exclamation-triangle text-warning',
+                'info': 'fas fa-info-circle text-info'
+            }[type];
+
+            const toast = $(`
+                <div class="toast toast-${type}" id="${toastId}" role="alert">
+                    <div class="toast-header">
+                        <i class="${iconClass} me-2"></i>
+                        <strong class="me-auto">通知</strong>
+                        <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                    </div>
+                    <div class="toast-body">${message}</div>
+                </div>
+            `);
+
+            $('.toast-container').append(toast);
+            const bsToast = new bootstrap.Toast(document.getElementById(toastId));
+            bsToast.show();
+
+            $(`#${toastId}`).on('hidden.bs.toast', function() {
+                $(this).remove();
+            });
+        }
+
+        // 頁面載入時執行
+        $(document).ready(() => {
+            loadProfile();
+            loadSkills();
+        });
+    </script>
+</body>
+</html>

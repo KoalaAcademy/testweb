@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理員後台 - 謝佩</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .admin-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 70px;
+        }
+
+        .admin-sidebar {
+            background: #f8f9fa;
+            min-height: calc(100vh - 70px);
+            padding: 2rem 0;
+        }
+
+        .admin-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .admin-menu li {
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-menu a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .admin-menu a:hover,
+        .admin-menu a.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .admin-content {
+            padding: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .stat-widget {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .stat-widget-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .stat-widget-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-widget-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .admin-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .admin-table table {
+            margin-bottom: 0;
+        }
+
+        .admin-table th {
+            background: #f8f9fa;
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+
+        .admin-table td {
+            border: none;
+            padding: 1rem;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .action-btn {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            margin: 0 0.25rem;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        .admin-tab-content {
+            display: none;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        .modal-lg {
+            max-width: 800px;
+        }
+
+        .image-preview {
+            max-width: 100px;
+            max-height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .tech-tag-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .tech-tag-item {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tech-tag-remove {
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="fas fa-code me-2"></i>Portfolio Admin
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="index.html">
+                    <i class="fas fa-external-link-alt me-1"></i>查看網站
+                </a>
+                <a class="nav-link" href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-1"></i>登出
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Header -->
+    <section class="admin-header">
+        <div class="container">
+            <h1 class="h3 mb-0">管理員後台</h1>
+            <p class="mb-0">歡迎回來，管理您的作品集網站</p>
+        </div>
+    </section>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 admin-sidebar">
+                <ul class="admin-menu">
+                    <li>
+                        <a href="#" class="admin-tab-link active" data-tab="dashboard">
+                            <i class="fas fa-tachometer-alt me-2"></i>控制台
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="admin-tab-link" data-tab="projects">
+                            <i class="fas fa-project-diagram me-2"></i>作品管理
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="admin-tab-link" data-tab="profile">
+                            <i class="fas fa-user me-2"></i>個人資料
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="admin-tab-link" data-tab="categories">
+                            <i class="fas fa-tags me-2"></i>分類管理
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="admin-tab-link" data-tab="messages">
+                            <i class="fas fa-envelope me-2"></i>聯絡訊息
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="admin-tab-link" data-tab="settings">
+                            <i class="fas fa-cog me-2"></i>網站設定
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="admin-tab-link" data-tab="backup">
+                            <i class="fas fa-download me-2"></i>備份匯出
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10 admin-content">
+
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="admin-tab-content active">
+                    <h2 class="section-title">控制台總覽</h2>
+
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-widget">
+                                <div class="stat-widget-icon">
+                                    <i class="fas fa-project-diagram"></i>
+                                </div>
+                                <div class="stat-widget-number" id="totalProjects">0</div>
+                                <div class="stat-widget-label">總專案數</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-widget">
+                                <div class="stat-widget-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="stat-widget-number" id="totalViews">0</div>
+                                <div class="stat-widget-label">總瀏覽數</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-widget">
+                                <div class="stat-widget-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="stat-widget-number" id="totalLikes">0</div>
+                                <div class="stat-widget-label">總點讚數</div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="stat-widget">
+                                <div class="stat-widget-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="stat-widget-number" id="totalMessages">0</div>
+                                <div class="stat-widget-label">聯絡訊息</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="dashboard-card">
+                                <h4>最新專案</h4>
+                                <div id="recentProjects">
+                                    <!-- Recent projects will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="dashboard-card">
+                                <h4>快速操作</h4>
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary" onclick="showAddProjectModal()">
+                                        <i class="fas fa-plus me-2"></i>新增專案
+                                    </button>
+                                    <button class="btn btn-outline-primary" onclick="switchTab('profile')">
+                                        <i class="fas fa-edit me-2"></i>編輯個人資料
+                                    </button>
+                                    <button class="btn btn-outline-success" onclick="exportData()">
+                                        <i class="fas fa-download me-2"></i>備份資料
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Management Tab -->
+                <div id="projects" class="admin-tab-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="section-title mb-0">作品管理</h2>
+                        <button class="btn btn-primary" onclick="showAddProjectModal()">
+                            <i class="fas fa-plus me-2"></i>新增專案
+                        </button>
+                    </div>
+
+                    <div class="admin-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>縮圖</th>
+                                    <th>標題</th>
+                                    <th>分類</th>
+                                    <th>瀏覽數</th>
+                                    <th>點讚數</th>
+                                    <th>建立日期</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTable">
+                                <!-- Projects will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Profile Tab -->
+                <div id="profile" class="admin-tab-content">
+                    <h2 class="section-title">個人資料設定</h2>
+
+                    <div class="form-section">
+                        <form id="profileForm">
+                            <div class="row">
+                                <div class="col-lg-4 text-center">
+                                    <img id="profileImagePreview" src="" alt="個人照片"
+                                         class="img-fluid rounded-circle mb-3" style="width: 200px; height: 200px; object-fit: cover;">
+                                    <div>
+                                        <input type="file" class="form-control" id="profileImageInput" accept="image/*">
+                                    </div>
+                                </div>
+                                <div class="col-lg-8">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="profileName" class="form-label">姓名</label>
+                                                <input type="text" class="form-control" id="profileName">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="profileTitle" class="form-label">職稱</label>
+                                                <input type="text" class="form-control" id="profileTitle">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="profileLocation" class="form-label">地點</label>
+                                                <input type="text" class="form-control" id="profileLocation">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label for="profileExperience" class="form-label">工作經驗</label>
+                                                <input type="text" class="form-control" id="profileExperience">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="profileBio" class="form-label">個人簡介</label>
+                                        <textarea class="form-control" id="profileBio" rows="4"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="profileEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="profileEmail">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="profilePhone" class="form-label">電話</label>
+                                        <input type="tel" class="form-control" id="profilePhone">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="profileGithub" class="form-label">GitHub</label>
+                                        <input type="url" class="form-control" id="profileGithub">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="profileLinkedin" class="form-label">LinkedIn</label>
+                                        <input type="url" class="form-control" id="profileLinkedin">
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="mb-3">
+                                        <label for="profileWebsite" class="form-label">個人網站</label>
+                                        <input type="url" class="form-control" id="profileWebsite">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>儲存變更
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Categories Tab -->
+                <div id="categories" class="admin-tab-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="section-title mb-0">分類管理</h2>
+                        <button class="btn btn-primary" onclick="showAddCategoryModal()">
+                            <i class="fas fa-plus me-2"></i>新增分類
+                        </button>
+                    </div>
+
+                    <div class="admin-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>分類名稱</th>
+                                    <th>顏色</th>
+                                    <th>專案數量</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTable">
+                                <!-- Categories will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Messages Tab -->
+                <div id="messages" class="admin-tab-content">
+                    <h2 class="section-title">聯絡訊息</h2>
+
+                    <div class="admin-table">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>Email</th>
+                                    <th>主旨</th>
+                                    <th>日期</th>
+                                    <th>狀態</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesTable">
+                                <!-- Messages will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settings" class="admin-tab-content">
+                    <h2 class="section-title">網站設定</h2>
+
+                    <div class="form-section">
+                        <h4>主題設定</h4>
+                        <form id="settingsForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="primaryColor" class="form-label">主色調</label>
+                                        <input type="color" class="form-control form-control-color" id="primaryColor">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="backgroundColor" class="form-label">背景色</label>
+                                        <input type="color" class="form-control form-control-color" id="backgroundColor">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="fontFamily" class="form-label">字體</label>
+                                        <select class="form-select" id="fontFamily">
+                                            <option value="Noto Sans TC">Noto Sans TC</option>
+                                            <option value="Microsoft JhengHei">微軟正黑體</option>
+                                            <option value="Arial">Arial</option>
+                                            <option value="Helvetica">Helvetica</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="layoutTemplate" class="form-label">版面佈局</label>
+                                        <select class="form-select" id="layoutTemplate">
+                                            <option value="grid">網格佈局</option>
+                                            <option value="list">列表佈局</option>
+                                            <option value="masonry">瀑布流</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="darkMode">
+                                <label class="form-check-label" for="darkMode">
+                                    啟用深色模式
+                                </label>
+                            </div>
+
+                            <div class="text-end">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save me-2"></i>儲存設定
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Backup Tab -->
+                <div id="backup" class="admin-tab-content">
+                    <h2 class="section-title">備份與匯出</h2>
+
+                    <div class="form-section">
+                        <h4>資料備份</h4>
+                        <p class="text-muted">將您的所有資料備份到 JSON 檔案</p>
+
+                        <div class="d-grid gap-2 d-md-flex">
+                            <button class="btn btn-success" onclick="exportData()">
+                                <i class="fas fa-download me-2"></i>匯出所有資料
+                            </button>
+                            <button class="btn btn-warning" onclick="document.getElementById('importFile').click()">
+                                <i class="fas fa-upload me-2"></i>匯入資料
+                            </button>
+                            <input type="file" id="importFile" accept=".json" style="display: none;" onchange="importData(this)">
+                        </div>
+
+                        <hr class="my-4">
+
+                        <h4>危險操作</h4>
+                        <p class="text-muted text-danger">以下操作將無法復原，請謹慎使用</p>
+
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            <i class="fas fa-trash me-2"></i>清除所有資料
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div class="modal fade" id="addProjectModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">新增專案</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProjectForm">
+                        <div class="mb-3">
+                            <label for="projectTitle" class="form-label">專案標題</label>
+                            <input type="text" class="form-control" id="projectTitle" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="projectDescription" class="form-label">簡短描述</label>
+                            <textarea class="form-control" id="projectDescription" rows="3" required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="projectContent" class="form-label">詳細內容</label>
+                            <textarea class="form-control" id="projectContent" rows="5"></textarea>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="projectCategory" class="form-label">專案分類</label>
+                                    <select class="form-select" id="projectCategory" required>
+                                        <!-- Categories will be loaded here -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="projectImages" class="form-label">專案圖片</label>
+                                    <input type="text" class="form-control" id="projectImages"
+                                           placeholder="圖片 URL（多個請用逗號分隔）">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="projectLiveUrl" class="form-label">實例連結</label>
+                                    <input type="url" class="form-control" id="projectLiveUrl">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="projectGithubUrl" class="form-label">GitHub 連結</label>
+                                    <input type="url" class="form-control" id="projectGithubUrl">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="projectTechInput" class="form-label">技術標籤</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="projectTechInput"
+                                       placeholder="輸入技術名稱並按 Enter">
+                                <button type="button" class="btn btn-outline-secondary" onclick="addTechTag()">新增</button>
+                            </div>
+                            <div class="tech-tag-input" id="projectTechTags">
+                                <!-- Tech tags will appear here -->
+                            </div>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="projectFeatured">
+                            <label class="form-check-label" for="projectFeatured">
+                                設為精選作品
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProject()">儲存專案</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
